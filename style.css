@@ -1,0 +1,137 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" style="font-size:20px"><text y="18">❤️</text></svg>'), auto;
+  height: 100vh;
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background: radial-gradient(circle, #2b0a2b 0%, #120512 100%);
+  color: white;
+}
+
+#startOverlay { position: fixed; inset: 0; background: #120512; z-index: 999; display: flex; justify-content: center; align-items: center; cursor: pointer; }
+.start-card { padding: 20px 40px; border: 2px solid #ff4d94; border-radius: 50px; transition: 0.3s; }
+.start-card:hover { background: #ff4d94; }
+
+.photo-decorations { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+.pic { position: absolute; border-radius: 20px; border: 1px solid rgba(255,255,255,0.1); animation: float 4s ease-in-out infinite; }
+.p-top-left { top: 5%; left: 15%; width: 150px; }
+.p-top-mid { top: 2%; left: 50%; transform: translateX(-50%); width: 100px; }
+.p-top-right { top: 5%; right: 5%; width: 100px; }
+.p-mid-left { top: 30%; left: 2%; width: 180px; }
+.p-mid-right { top: 30%; right: 2%; width: 180px; }
+.p-bot-left { bottom: 0; left: 0; width: 220px; }
+.p-bot-right { bottom: 0; right: 0; width: 220px; }
+
+.card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(15px);
+  padding: 60px 80px;
+  border-radius: 40px;
+  text-align: center;
+  z-index: 10;
+}
+
+.buttons { display: flex; gap: 20px; justify-content: center; margin-top: 20px; }
+button { padding: 15px 35px; border-radius: 50px; border: none; cursor: pointer; font-weight: 600; }
+#yes { background: #ff4d94; color: white; animation: heartbeat 1.5s infinite; }
+#no { background: white; color: #ff4d94; }
+
+#chaseText { opacity: 0; color: #ff85a2; margin-bottom: 10px; transition: 0.5s; }
+
+.modal { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.9); display: none; justify-content: center; align-items: center; z-index: 100; }
+.modal.show { display: flex; }
+
+.modal-content { 
+  background: rgba(255, 255, 255, 0.08); 
+  backdrop-filter: blur(25px); 
+  padding: 50px; 
+  border-radius: 35px; 
+  display: flex;
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  max-width: 500px;
+  width: 90%;
+  gap: 0;
+}
+
+.modal-content.transformed { max-width: 1100px; gap: 40px; }
+
+.menu-side { 
+  flex: 0 0 450px; 
+  text-align: left;
+}
+
+.photo-side { 
+  flex: 1; 
+  width: 0;
+  opacity: 0; 
+  transition: 0.8s; 
+  overflow: hidden;
+  display: flex; 
+  justify-content: center; 
+  align-items: center; 
+}
+
+.modal-content.transformed .photo-side { 
+  width: 500px;
+  opacity: 1; 
+}
+
+.slide {
+  width: 450px; 
+  max-width: 100%;
+  height: auto;
+  border-radius: 25px;
+  padding: 8px;
+  background: transparent;
+  border: 4px solid #ff4d94;
+  box-shadow: 
+    0 0 15px #ff4d94,
+    inset 0 0 10px #ff4d94,
+    5px 5px 0px rgba(255, 77, 148, 0.3), 
+    -5px -5px 0px rgba(255, 77, 148, 0.3);
+  transition: opacity 0.5s ease;
+}
+
+#typewriter-container { min-height: 120px; width: 100%; overflow: hidden; }
+.gifts { display: flex; gap: 20px; justify-content: flex-start; margin-bottom: 20px; }
+.gift { width: 70px; height: 70px; background: #ff4d94; border-radius: 15px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 24px; transition: 0.3s; }
+.gift:hover { transform: scale(1.1); }
+.gift.opened { background: rgba(255,255,255,0.2); cursor: default; }
+
+.heart-row {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 45px;
+  letter-spacing: 15px;
+  opacity: 0.6;
+  white-space: nowrap;
+  z-index: 2;
+}
+
+@keyframes heartbeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+/* Animation for the Sent state */
+.sent-success {
+  background: #4CAF50 !important; /* Green for success */
+  color: white !important;
+  pointer-events: none;
+}
+
+@keyframes fly-up {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  100% { transform: translateY(-100px) scale(1.5); opacity: 0; }
+}
+
+.floating-heart {
+  position: absolute;
+  pointer-events: none;
+  animation: fly-up 1.5s forwards;
+  font-size: 20px;
+  z-index: 1000;
+}

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Valentine 💖</title>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="startOverlay">
+    <div class="start-card">
+      <h2>Click to Start 💖</h2>
+    </div>
+  </div>
+
+  <audio id="valentineMusic" src="sound.mp3" preload="auto" playsinline></audio>
+
+  <div class="photo-decorations">
+    <img src="top-left-love.png" class="pic p-top-left">
+    <img src="top-mid-hearts.png" class="pic p-top-mid">
+    <img src="top-right-flowers.png" class="pic p-top-right">
+    <img src="mid-left-girl.png" class="pic p-mid-left">
+    <img src="mid-right-girl.png" class="pic p-mid-right">
+    <img src="bot-left-guy.png" class="pic p-bot-left">
+    <img src="bot-right-girl.png" class="pic p-bot-right">
+    <div class="heart-row">❤️❤️❤️❤️❤️❤️</div>
+  </div>
+
+  <div class="card" id="mainCard">
+    <div class="header-icon">📅</div>
+    <h1>Will you be my Valentine?</h1>
+    <p id="chaseText">Pls press Yes 🥺</p>
+    <div class="buttons">
+      <button id="yes">YES OF COURSE</button>
+      <button id="no">NO THANK YOU</button>
+    </div>
+  </div>
+
+  <div class="modal" id="giftModal">
+    <div class="modal-content" id="modalLayout">
+      <div class="menu-side">
+        <button id="restartBtn" onclick="restartApp()" style="margin-top: 15px; width: 100%; background: transparent; color: white; padding: 10px; border: 1px solid rgba(255,255,255,0.3); border-radius: 20px; cursor: pointer; font-size: 12px; opacity: 0.7;">Restart Experience 🔄</button>
+        <h2>Yay, you said yes! ✨</h2>
+        <p style="margin-bottom: 20px;">i made these for u... click them in order 🎀</p>
+        <div class="gifts">
+          <div class="gift" id="g1">1</div>
+          <div class="gift" id="g2">2</div>
+          <div class="gift" id="g3">3</div>
+        </div>
+        <div id="typewriter-container">
+          <p id="giftMsg"></p>
+        </div>
+
+        <div id="finalSection" style="margin-top: 20px; display: none;">
+          <button id="surpriseBtn" style="width: 100%; background: #ff4d94; color: white; padding: 12px; border-radius: 20px; border: none; cursor: pointer; font-weight: 600; margin-bottom: 20px;">Click for Surprise 🎵</button>
+          <p style="margin-bottom: 10px;">want to say anything back? 🎀</p>
+          <textarea id="userMessage" placeholder="Type here..." style="width: 100%; border-radius: 15px; padding: 12px; border: 1px solid #ff4d94; background: rgba(255,255,255,0.1); color: white; min-height: 80px;"></textarea>
+          <button id="sendBtn" onclick="sendMessage()" style="margin-top: 10px; width: 100%; background: white; color: #ff4d94; padding: 10px; border-radius: 20px; border: none; font-weight: 600; cursor: pointer; position: relative;">Send to Me 💌</button>
+        </div>
+      </div>
+      
+      <div class="photo-side" id="photoSide">
+        <img id="slideshow" src="image_5c2bc0.png" class="slide">
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
